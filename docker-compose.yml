@@ -1,0 +1,13 @@
+services:
+  tinker-agent:
+    build: .
+    container_name: tinker-finetuning-agent
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./logs:/workspace/logs
+      - ./data:/data
+      - ./docs:/workspace/docs
+    env_file:
+      - .env
+    restart: unless-stopped
